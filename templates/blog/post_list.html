@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+    {% for post in posts %}
+        <article class="post">     
+            <br>
+            <h2><a style="font-family: 'Lobster', cursive;" href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+            <p>{{ post.text|linebreaksbr }}</p>
+            <time>published: {{ post.published_date }}</time><br>
+        </article>
+    {% endfor %}
+    
+{% endblock %}
